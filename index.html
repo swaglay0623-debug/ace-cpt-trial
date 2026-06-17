@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACE-CPT中文自学刷题体验版</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #182033;
+      --muted: #647084;
+      --brand: #2357c6;
+      --brand-dark: #1743a0;
+      --line: #e1e6ef;
+      --success: #0f8a4b;
+      --success-bg: #e8f8ef;
+      --danger: #c93333;
+      --danger-bg: #fff0f0;
+      --warn-bg: #fff8e1;
+      --radius: 8px;
+      --shadow: 0 8px 24px rgba(18, 36, 76, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      width: min(920px, 100%);
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin: 14px 0;
+    }
+    .hero { padding: 24px 20px; }
+    .badge {
+      display: inline-flex;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #edf3ff;
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 7vw, 42px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    p { margin: 8px 0; color: var(--muted); }
+    .hero-desc { font-size: 16px; color: #39445a; }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .mode-btn {
+      border: 1.5px solid var(--line);
+      background: #fbfcff;
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 102px;
+    }
+    .mode-btn strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+      color: var(--brand);
+    }
+    .mode-btn span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .btn {
+      width: 100%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-secondary { background: #eef2f7; color: #263143; margin-top: 10px; }
+    .btn-link { background: transparent; color: var(--brand); border: 1px solid var(--line); margin-top: 10px; }
+    .topbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .progress-text { font-weight: 900; color: var(--brand); }
+    .progress {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e9edf5;
+      margin-bottom: 16px;
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--brand);
+      transition: width 0.2s ease;
+    }
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: #526074;
+      background: #f1f4f9;
+      border: 1px solid #e5e9f1;
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+    .question {
+      font-size: 19px;
+      font-weight: 900;
+      color: #10192d;
+      margin-bottom: 16px;
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+    .option {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 13px;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      text-align: left;
+      min-height: 56px;
+      color: var(--text);
+    }
+    .option:hover { border-color: #b9c7e2; background: #fbfdff; }
+    .option.correct { border-color: var(--success); background: var(--success-bg); }
+    .option.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .option:disabled { cursor: default; opacity: 1; }
+    .letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      flex: 0 0 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #eef2f7;
+      font-weight: 900;
+      color: #334155;
+      font-size: 13px;
+    }
+    .feedback {
+      display: none;
+      margin-top: 16px;
+      border-radius: var(--radius);
+      padding: 15px;
+      border: 1px solid var(--line);
+      background: #fbfcff;
+    }
+    .feedback.show { display: block; }
+    .result-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .result-title.ok { color: var(--success); }
+    .result-title.bad { color: var(--danger); }
+    .section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .section strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #172033;
+    }
+    details {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 900;
+      color: #172033;
+    }
+    .hint {
+      background: var(--warn-bg);
+      border: 1px solid #f3e4a5;
+      border-radius: var(--radius);
+      padding: 10px;
+      color: #604b00;
+    }
+    .hidden { display: none !important; }
+    .final-score { text-align: center; padding: 10px 0; }
+    .score-num {
+      font-size: clamp(42px, 14vw, 72px);
+      line-height: 1;
+      color: var(--brand);
+      font-weight: 1000;
+      letter-spacing: 0;
+    }
+    .small { font-size: 13px; color: var(--muted); }
+    .error {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid #f2c1c1;
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-top: 14px;
+    }
+    .footer-note {
+      font-size: 12px;
+      text-align: center;
+      color: #7b8495;
+      padding: 18px 0 24px;
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 10px; }
+      .card { padding: 16px; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .question { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section id="home" class="card hero">
+      <div class="badge">ACE-CPT · 自学辅助 · 100题内测版</div>
+      <h1>ACE-CPT中文自学刷题体验版</h1>
+      <p class="hero-desc">适合正在自学ACE、想通过刷题理解知识点的人。这个体验版不是“真题/原题/押题”，而是用原创练习题帮助你理解考点、定位薄弱章节、回到教材复习。</p>
+      <div class="mode-grid">
+        <button id="quickModeBtn" class="mode-btn" type="button">
+          <strong>20题快速模式</strong>
+          <span>适合碎片时间快速检查薄弱点。</span>
+        </button>
+        <button id="standardModeBtn" class="mode-btn" type="button">
+          <strong>100题标准模式</strong>
+          <span>完整读取当前题库，适合本轮内测。</span>
+        </button>
+      </div>
+      <div id="loadError" class="error hidden"></div>
+    </section>
+
+    <section id="quiz" class="card hidden">
+      <div class="topbar">
+        <div class="progress-text" id="progressText">1/100</div>
+        <div class="small" id="scoreText">当前正确：0</div>
+      </div>
+      <div class="progress"><span id="progressBar"></span></div>
+
+      <div class="meta">
+        <span class="pill" id="chapterPill"></span>
+        <span class="pill" id="knowledgePill"></span>
+        <span class="pill" id="difficultyPill"></span>
+        <span class="pill" id="confidencePill"></span>
+      </div>
+
+      <div class="question" id="questionText"></div>
+      <div class="options" id="optionsBox"></div>
+
+      <div id="feedback" class="feedback">
+        <div id="feedbackTitle" class="result-title"></div>
+        <div class="section">
+          <strong>核心解析</strong>
+          <div id="explanation"></div>
+        </div>
+        <details>
+          <summary>详细解析</summary>
+          <div class="section">
+            <strong>为什么选这个答案</strong>
+            <div id="whyCorrect"></div>
+          </div>
+          <div class="section">
+            <strong>其他选项为什么不对</strong>
+            <div id="whyOthersWrong"></div>
+          </div>
+          <div class="section">
+            <strong>做错后建议复习</strong>
+            <div id="textbookHint" class="hint"></div>
+          </div>
+        </details>
+        <button id="feedbackBtn" class="btn btn-link" type="button">反馈这题</button>
+        <button id="nextBtn" class="btn btn-secondary" type="button">下一题</button>
+      </div>
+    </section>
+
+    <section id="result" class="card hidden">
+      <div class="final-score">
+        <h2>本次刷题完成</h2>
+        <div id="finalScore" class="score-num">0%</div>
+        <p id="finalText"></p>
+      </div>
+      <button id="restartBtn" class="btn btn-primary" type="button">重新选择模式</button>
+    </section>
+
+    <div class="footer-note">ACE-CPT中文自学刷题体验版 · 用于学习辅助，不宣称真题、原题或押题</div>
+  </div>
+
+  <script>
+    let allQuestions = [];
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let submitted = false;
+    let correctCount = 0;
+    const answers = [];
+
+    const $ = (id) => document.getElementById(id);
+
+    function show(view) {
+      ["home", "quiz", "result"].forEach(id => $(id).classList.add("hidden"));
+      $(view).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getOption(q, letter) {
+      if (Array.isArray(q.options)) {
+        const item = q.options.find(option => option.key === letter || option.label === letter);
+        return item ? (item.text || item.value || "") : "";
+      }
+      return q.options && q.options[letter] ? q.options[letter] : "";
+    }
+
+    function validateQuestions(questions) {
+      if (!Array.isArray(questions) || questions.length < 100) {
+        throw new Error("questions.json 未成功读取 100 题");
+      }
+      questions.forEach((q, index) => {
+        ["id", "question", "options", "answer", "explanation"].forEach(field => {
+          if (!q[field]) throw new Error(`第 ${index + 1} 题缺少字段：${field}`);
+        });
+        ["A", "B", "C", "D"].forEach(letter => {
+          if (!getOption(q, letter)) throw new Error(`第 ${index + 1} 题缺少 ${letter} 选项`);
+        });
+      });
+    }
+
+    async function loadQuestions() {
+      const response = await fetch("questions.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("无法读取 questions.json");
+      const questions = await response.json();
+      validateQuestions(questions);
+      allQuestions = questions;
+      console.log("ACE-CPT questions loaded:", allQuestions.length);
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      submitted = false;
+
+      $("progressText").textContent = `${currentIndex + 1}/${activeQuestions.length}`;
+      $("scoreText").textContent = `当前正确：${correctCount}`;
+      $("progressBar").style.width = `${((currentIndex + 1) / activeQuestions.length) * 100}%`;
+
+      $("chapterPill").textContent = `章节：${q.chapter || "未标注"}`;
+      $("knowledgePill").textContent = `知识点：${q.knowledge_point || "未标注"}`;
+      $("difficultyPill").textContent = `难度：${q.difficulty || "未标注"}`;
+      $("confidencePill").textContent = `置信度：${q.confidence_level || "未标注"}`;
+      $("questionText").textContent = q.question;
+
+      const optionsBox = $("optionsBox");
+      optionsBox.innerHTML = "";
+      ["A", "B", "C", "D"].forEach(letter => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option";
+        btn.dataset.letter = letter;
+        const label = document.createElement("span");
+        label.className = "letter";
+        label.textContent = letter;
+        const text = document.createElement("span");
+        text.textContent = getOption(q, letter);
+        btn.append(label, text);
+        btn.addEventListener("click", () => submitAnswer(letter));
+        optionsBox.appendChild(btn);
+      });
+
+      $("feedback").classList.remove("show");
+      $("nextBtn").textContent = currentIndex === activeQuestions.length - 1 ? "查看结果" : "下一题";
+    }
+
+    function submitAnswer(selected) {
+      if (submitted) return;
+      submitted = true;
+      const q = activeQuestions[currentIndex];
+      const isCorrect = selected === q.answer;
+      if (isCorrect) correctCount += 1;
+      answers.push({ id: q.id, selected, answer: q.answer, correct: isCorrect });
+
+      document.querySelectorAll(".option").forEach(el => {
+        const letter = el.dataset.letter;
+        el.disabled = true;
+        if (letter === q.answer) el.classList.add("correct");
+        if (letter === selected && selected !== q.answer) el.classList.add("wrong");
+      });
+
+      $("feedbackTitle").textContent = isCorrect
+        ? `回答正确：${q.answer}. ${getOption(q, q.answer)}`
+        : `回答错误：正确答案是 ${q.answer}. ${getOption(q, q.answer)}`;
+      $("feedbackTitle").className = `result-title ${isCorrect ? "ok" : "bad"}`;
+      $("explanation").textContent = q.explanation || "";
+      $("whyCorrect").textContent = q.why_correct || q.answer_text || "";
+      $("whyOthersWrong").textContent = q.why_others_wrong || "";
+      $("textbookHint").textContent = q.textbook_hint || "";
+      $("feedbackBtn").onclick = () => {
+        const subject = encodeURIComponent(`ACE-CPT题目反馈：${q.id}`);
+        const body = encodeURIComponent(`题目ID：${q.id}\n我的反馈：`);
+        window.location.href = `mailto:?subject=${subject}&body=${body}`;
+      };
+      $("feedback").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      const rate = Math.round((correctCount / activeQuestions.length) * 100);
+      $("finalScore").textContent = `${rate}%`;
+      $("finalText").textContent = `你本次完成 ${activeQuestions.length} 题，答对 ${correctCount} 题。建议把做错题的章节和知识点记录下来，回到教材复习。`;
+      show("result");
+    }
+
+    function startQuiz(count) {
+      activeQuestions = allQuestions.slice(0, count);
+      currentIndex = 0;
+      submitted = false;
+      correctCount = 0;
+      answers.length = 0;
+      renderQuestion();
+      show("quiz");
+    }
+
+    $("quickModeBtn").addEventListener("click", () => startQuiz(20));
+    $("standardModeBtn").addEventListener("click", () => startQuiz(100));
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("restartBtn").addEventListener("click", () => show("home"));
+
+    loadQuestions().catch(error => {
+      $("loadError").textContent = error.message;
+      $("loadError").classList.remove("hidden");
+      $("quickModeBtn").disabled = true;
+      $("standardModeBtn").disabled = true;
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
